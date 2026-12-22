@@ -1,0 +1,53 @@
+{
+  "years": [
+    2024,
+    2025,
+    2026
+  ],
+  "checks": 15598,
+  "brierModel": 0.108,
+  "brierNaive": 0.155,
+  "byYear": [
+    {
+      "year": 2024,
+      "model": 0.11,
+      "naive": 0.148
+    },
+    {
+      "year": 2025,
+      "model": 0.113,
+      "naive": 0.146
+    },
+    {
+      "year": 2026,
+      "model": 0.103,
+      "naive": 0.168
+    }
+  ],
+  "levels": [
+    {
+      "level": "high",
+      "count": 5823,
+      "predicted": 0.92,
+      "actual": 0.91
+    },
+    {
+      "level": "medium",
+      "count": 2853,
+      "predicted": 0.65,
+      "actual": 0.55
+    },
+    {
+      "level": "low",
+      "count": 2312,
+      "predicted": 0.27,
+      "actual": 0.18
+    },
+    {
+      "level": "none",
+      "count": 4610,
+      "predicted": 0.07,
+      "actual": 0.04
+    }
+  ]
+}
