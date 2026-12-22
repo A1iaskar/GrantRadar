@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zhylu</title>
+<meta name="claude:search" content="Zhylu, an interactive prototype for heating outages in winter. A dispatcher asks residents whether radiators are cold, and the map narrows down the broken pipe. It forecasts how fast each building cools and matches people with warm places. Isometric snowy district map in thermal colours; English, Russian and Kazakh.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <strong class="logo">Zhylu</strong>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="ru">RU</button><button data-lang="kk">ҚАЗ</button>
+    </div>
+  </div>
+  <div class="wrap lead">
+    <h1 id="tagline"></h1>
+    <div class="dials">
+      <label><span data-t="outside"></span> <output id="tOutV"></output><input type="range" id="tOut" min="-40" max="0"></label>
+      <label><span data-t="since"></span> <output id="hoursV"></output><input type="range" id="hours" min="1" max="24"></label>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap stage">
+    <section class="map" data-label="mapLabel">
+      <div class="scroll"><svg id="map" viewBox="-35 0 770 500" role="group"></svg></div>
+      <div class="scale"><span data-t="indoor"></span><i></i><span>0°</span><b></b><span>20°</span></div>
+      <p data-t="demo"></p>
+    </section>
+    <section class="panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabD" aria-controls="paneD" data-t="tabD"></button>
+        <button role="tab" id="tabR" aria-controls="paneR" data-t="tabR"></button>
+      </div>
+      <div id="paneD" role="tabpanel" aria-labelledby="tabD">
+        <h2 data-t="where"></h2>
+        <div id="suspects"></div>
+        <p id="narrowed"></p>
+        <div id="askBox"></div>
+        <div class="row"><button id="ask" class="main"></button><button id="reveal" data-t="reveal"></button><button id="fresh" data-t="fresh"></button></div>
+        <p id="verdict" role="status"></p>
+      </div>
+      <div id="paneR" role="tabpanel" aria-labelledby="tabR">
+        <label class="pick"><span data-t="pick"></span><select id="sel"></select></label>
+        <h2 id="homeState"></h2>
+        <svg id="curve" viewBox="0 0 400 170" role="img"></svg>
+        <form id="report">
+          <fieldset><legend data-t="radiators"></legend>
+            <label class="opt"><input type="radio" name="rad" id="radCold" checked><span data-t="cold"></span></label>
+            <label class="opt"><input type="radio" name="rad" id="radWarm"><span data-t="warm"></span></label>
+          </fieldset>
+          <label class="pick"><span data-t="thermo"></span><input id="thermo" inputmode="decimal" autocomplete="off"></label>
+          <button class="main" id="sendReport"></button>
+        </form>
+        <div class="help">
+          <label class="pick"><span data-t="needQ"></span><select id="needKind"></select></label>
+          <div class="row"><button id="addNeed" data-t="addNeed"></button><button id="addHost" data-t="addHost"></button></div>
+        </div>
+        <p id="said" role="status"></p>
+        <p class="safety" data-t="safety"></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap two">
+    <section><h2 data-t="clock"></h2><p data-t="clockSub"></p><div id="clock"></div></section>
+    <section><h2 data-t="match"></h2><p data-t="matchSub"></p><ul id="match"></ul>
+      <h2 data-t="msg"></h2><pre id="msg"></pre><button id="copy" data-t="copy"></button></section>
+  </div>
+
+  <div class="band"><div class="wrap two">
+    <section><h2 data-t="proof"></h2><p data-t="proofSub"></p><button id="run" class="main" data-t="run"></button></section>
+    <section id="bench" aria-live="polite"></section>
+  </div></div>
+
+  <div class="wrap two last">
+    <section><h2 data-t="why"></h2>
+      <p><span data-t="why1"></span> <a href="https://primeminister.kz/en/news/press/briefing-after-government-session-auditing-of-power-and-district-heating-networks-in-kazakhstan-22111156" data-t="src"></a></p>
+      <p><span data-t="why2"></span> <a href="https://24.kz/ru/news/social/805113-iznos-teplosetej-v-kazakhstane-snizilsya-do-48" data-t="src"></a></p>
+      <p data-t="why3"></p></section>
+    <section><h2 data-t="limits"></h2><p data-t="limitsText"></p></section>
+  </div>
+</main>
+<script src="js/engine.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

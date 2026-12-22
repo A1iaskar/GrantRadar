@@ -1,0 +1,10 @@
+{
+  "name": "zhylu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "When the heating dies at -30: find the broken pipe from residents' answers and get people to warmth in time.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "benchmark": "node scripts/benchmark.js"
+  }
+}
