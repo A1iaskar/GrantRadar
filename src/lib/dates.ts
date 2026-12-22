@@ -44,7 +44,7 @@ export const KEY_DATES: KeyDate[] = [
       kk: 'ЖОО тізімдерді 25 қаңтарға дейін министрлікке жібереді, сондықтан өтінішті ертерек, көбіне қаңтардың ортасына дейін қабылдайды. Нақты күнін қазір өз ЖОО-ңнан біл.',
       en: 'Universities send their lists to the ministry by 25 January, so they stop taking applications earlier, often by mid-January. Ask yours for the exact day now.',
     },
-    source: 'https://kazatu.edu.kz/ru/pages/coo/vakantnye-granty',
+    source: 'https://astanait.edu.kz/ru/student-grants',
   },
   {
     id: 'mar-ent', start: '2027-03-01', end: '2027-04-06', status: 'rule', forWhom: 'applicant',
@@ -74,17 +74,17 @@ export const KEY_DATES: KeyDate[] = [
       kk: 'eGov арқылы немесе ЖОО қабылдау комиссиясында. Төрт нұсқаны алдын ала дайында: небәрі сегіз күн беріледі.',
       en: 'Through eGov or a university admissions office. Have your four choices ready: the window is only eight days.',
     },
-    source: 'https://egov.kz/cms/ru/services/university_degree/182pass_mon',
+    source: 'https://www.zakon.kz/obshestvo/6521707-v-kazakhstane-obyavili-sroki-priema-zayavleniy-na-obrazovatelnye-granty.html',
   },
   {
     id: 'vacant-summer', start: '2027-07-01', end: '2027-08-05', status: 'rule', forWhom: 'student',
     title: { ru: 'Летний конкурс на вакантные гранты', kk: 'Бос гранттарға жазғы конкурс', en: 'Summer contest for vacated grants' },
     note: {
-      ru: 'До 5 августа списки уходят в министерство. В 2026 году вузы принимали заявления до 15–29 июля.',
-      kk: '5 тамызға дейін тізімдер министрлікке жіберіледі. 2026 жылы ЖОО-лар өтінішті 15–29 шілдеге дейін қабылдады.',
-      en: 'Lists go to the ministry by 5 August. In 2026 universities took applications until 15–29 July.',
+      ru: 'До 5 августа списки уходят в министерство. Astana IT University в 2026 году принимал заявления до 25 июля.',
+      kk: '5 тамызға дейін тізімдер министрлікке жіберіледі. Astana IT University 2026 жылы өтінішті 25 шілдеге дейін қабылдады.',
+      en: 'Lists go to the ministry by 5 August. In 2026 Astana IT University took applications until 25 July.',
     },
-    source: 'https://kazatu.edu.kz/ru/pages/coo/vakantnye-granty',
+    source: 'https://astanait.edu.kz/ru/student-grants',
   },
   {
     id: 'aug-ent', start: '2027-08-10', end: '2027-08-20', status: 'rule', forWhom: 'applicant',
@@ -107,9 +107,13 @@ export function parseLocal(date: string): Date {
 
 export type Phase = { kind: 'past' } | { kind: 'now'; daysLeft: number } | { kind: 'ahead'; daysUntil: number }
 
-export function phaseOf(item: Pick<KeyDate, 'start' | 'end'>, now: Date): Phase {
+export function daysTo(date: string, now: Date): number {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
-  const days = (date: string) => Math.round((parseLocal(date).getTime() - today) / DAY)
+  return Math.round((parseLocal(date).getTime() - today) / DAY)
+}
+
+export function phaseOf(item: Pick<KeyDate, 'start' | 'end'>, now: Date): Phase {
+  const days = (date: string) => daysTo(date, now)
   if (days(item.end) < 0) return { kind: 'past' }
   if (days(item.start) <= 0) return { kind: 'now', daysLeft: days(item.end) }
   return { kind: 'ahead', daysUntil: days(item.start) }
