@@ -59,14 +59,20 @@ export function App() {
 
   const { t } = app
   const Page = PAGES[view]
+  /** Switches the section ourselves: inside an embedded frame a plain #link can load an empty page. */
+  const open = (id: View) => (e: React.MouseEvent) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return
+    e.preventDefault()
+    go(id)
+  }
   return (
     <Context value={app}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>{t('skip')}</a>
       <header className="top">
-        <a className="brand" href="#find">GrantRadar</a>
+        <a className="brand" href="#find" onClick={open('find')}>GrantRadar</a>
         <nav>
           {VIEWS.map((v) => (
-            <a key={v.id} href={`#${v.id}`} aria-current={v.id === view ? 'page' : undefined}>
+            <a key={v.id} href={`#${v.id}`} onClick={open(v.id)} aria-current={v.id === view ? 'page' : undefined}>
               {t(v.label)}
               {v.id === 'plan' && state.plan.length > 0 && <span className="badge">{state.plan.length}</span>}
             </a>
